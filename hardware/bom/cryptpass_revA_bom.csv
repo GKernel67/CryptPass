@@ -1,0 +1,28 @@
+ref,qty,category,manufacturer,mpn,alternative,description,package,dnp,est_inr_1pc_low,est_inr_1pc_high,est_inr_1k_low,est_inr_1k_high,notes
+U1,1,MCU,Espressif,ESP32-S3-WROOM-1-N16R8,ESP32-S3-WROOM-1U-N16R8,Wi-Fi/BLE MCU module 16MB flash 8MB octal PSRAM,SMD module 18x25.5x3.1mm,no,450,700,330,420,radios disabled in firmware
+U2,1,Power,Texas Instruments,BQ25895RTWR,BQ25601RTWR,I2C switch-mode 1S charger NVDC power path,QFN-24 4x4,no,230,380,140,190,ICHG 1.8A; ILIM hw 500mA
+U3,1,Power,Analog Devices,MAX17048G+T10,BQ27441-G1,1-cell ModelGauge fuel gauge,TDFN-8 2x2,no,200,320,110,160,
+U4,1,Input,Texas Instruments,TCA8418RTWR,ADP5589,I2C keypad scan controller 8x10,WQFN-24 4x4,no,160,260,90,140,6x10 matrix used
+U5,1,Power,Texas Instruments,TPS63802DLAR,TPS63020DSJR,Buck-boost 3.3V 2A,VSON-10 3x2,no,190,300,110,170,
+U6,1,Power,Texas Instruments,TPS22917DBVR,SiP32431,Load switch 2A,SOT-23-6,no,40,70,20,35,display VDD gating
+U7,1,Protection,STMicroelectronics,USBLC6-2SC6,TPD2E2U06,USB ESD protection,SOT-23-6,no,25,45,6,10,
+U8,0,Sensor,Texas Instruments,TMP102AIDRLR,,Board temperature sensor,SOT-563,yes,0,0,0,0,optional
+U9,0,Security,Microchip,ATECC608B-MAHDA,NXP SE050,Secure element (Rev C),UDFN-8,yes,0,0,0,0,footprint only
+DS1,1,Display,generic,3.5in IPS 480x320 ST7796S SPI FPC,2.8in IPS 320x240 ST7789,TFT display panel no touch,panel ~84.5x55.3x2.6mm,no,700,1600,420,750,verify FPC pinout per vendor
+BT1,1,Battery,generic (BIS IS16046 registered),LP105080 5000mAh 1S w/PCM + 10k NTC,1S2P 18650,Li-polymer cell pack,~10.5x50x80mm,no,650,1300,330,520,JST-PH-3 lead
+J1,1,Connector,GCT,USB4105-GF-A,TYPE-C-31-M-12,USB-C receptacle USB2.0 16p,SMD,no,60,120,12,25,
+J2,1,Connector,JST,S3B-PH-SM4-TB,,Battery connector 3p 2.0mm,SMD side entry,no,20,40,5,10,
+J3,1,Connector,generic,FPC 0.5mm 40p bottom contact,,Display FPC connector,SMD,no,30,60,8,15,pin count per panel
+D1,1,Protection,Littelfuse,SMF5.0A,SMAJ5.0A,VBUS TVS,SOD-123FL,no,10,20,3,5,
+D2,1,Diode,generic,BAT54,,Schottky button->QON,SOT-23,no,5,10,1,2,
+D3,1,Diode,generic,1N4148W,,Buzzer flyback,SOD-123,no,3,5,0.5,1,
+F1,1,Protection,Littelfuse,1812L300,,PTC 3A hold,1812,no,15,30,4,8,battery lead
+L1,1,Passive,Wurth,74438357022,,2.2uH 4A+ inductor,4x4mm,no,40,80,10,20,charger
+L2,1,Passive,Murata,DFE201610E-R47M,,0.47uH inductor,2016,no,30,60,8,15,buck-boost
+Q1-Q2,2,Discrete,Alpha&Omega,AO3400A,,N-MOSFET 30V 5.7A,SOT-23,no,10,20,2,4,backlight + buzzer
+LS1,1,Audio,generic,MLT-8530,PKLCS1212,Magnetic buzzer,8.5x8.5x3mm,no,20,45,6,10,
+LED1-LED2,2,Indicator,generic,0603 amber/green,,Charge + unlocked LEDs,0603,no,5,10,1,2,
+SW1-SW56,56,Input,C&K,PTS810 SJM 250 SMTR LFS,TS-1187A,SMD tactile 4.2x3.2x2.5mm 160gf,SMD,no,450,1100,85,170,production: silicone keypad
+SW57,1,Input,generic,TS-018 right angle,,Side power/lock button,SMD,no,10,30,3,6,
+PASSIVES,75,Passive,various,MLCC + resistors,,0402/0603/0805,SMD,no,150,300,40,80,
+PCB,1,PCB,JLCPCB/PCBWay/Indian fab,CP-MAIN-REVA,,4-layer FR4 1.6mm ENIG 102x142mm,,no,900,1600,120,220,

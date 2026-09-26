@@ -1,0 +1,22 @@
+# ESP-IDF
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/managed_components/
+firmware/dependencies.lock
+# Host builds
+build/
+build-*/
+tests/build/
+*.o
+*.a
+__pycache__/
+*.pyc
+.venv/
+# Simulator output
+sim_out/
+*.kdbx.tmp
+# Editors
+.vscode/
+.idea/
+*.swp
