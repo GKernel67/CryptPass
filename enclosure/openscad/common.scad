@@ -86,7 +86,12 @@ pcb_hole_d = 2.2;
 
 // ---------------------------------------------------------------- battery (1S LiPo 105080 5000 mAh)
 batt_w = 50; batt_l = 80;               // footprint
-batt_clear = 1.0;                       // per side
+batt_clear = 1.0;                       // per side (nominal, used in docs)
+holder_wall = 0.8;                      // battery_holder side wall
+holder_gap = 0.3;                       // pouch -> holder wall, per side
+holder_fit = 0.25;                      // holder -> rib pocket, per side
+holder_outer = [batt_w + 2 * (holder_gap + holder_wall), batt_l + 2 * (holder_gap + holder_wall)];
+rib_pocket = holder_outer + [2 * holder_fit, 2 * holder_fit];
 batt_cx = device_width / 2;  batt_cy = 70;
 
 // ---------------------------------------------------------------- module & connectors

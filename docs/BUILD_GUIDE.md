@@ -83,6 +83,21 @@ Interactive commands: `type <text>`, `key OK|ESC|UP|DOWN|LEFT|RIGHT|ENTER|MENU|L
 `wait <ms>`, `shot <file>`, `expect <screen>`, `power soc=.. usb=.. temp=..`.
 After each command the screen is written to `<shots>/live.png`.
 
+### Hardware simulation layers (`tools/simulator/sim_platform.c`)
+
+| Layer | What it simulates | Status |
+|---|---|---|
+| DISPLAY_SIMULATOR | 480×320 RGB565 frame buffer, flush counting, PNG export | MOCKED |
+| KEYPAD_SIMULATOR | logical key events from scripts / stdin (the TCA8418 keymap itself is unit-tested) | MOCKED |
+| BATTERY_SIMULATOR | SoC, voltage, charge state, temperatures (`power soc=.. usb=.. temp=..`) | MOCKED |
+| FLASH_SIMULATOR | NOR semantics (1→0 programming, 4 KB erase), 16-byte write alignment, byte-level power-cut injection, bit-flip corruption, optional file-backed persistence | MOCKED |
+| EFUSE_HMAC_SIMULATOR | device key present/absent, HMAC-SHA256 in software | MOCKED (the real key never exists in software) |
+| NVS_SIMULATOR | atomic file-backed key/value store | MOCKED |
+| RTC_MEMORY | retained buffer cleared by `sim_power_cycle()` | MOCKED |
+| USB_SIMULATOR | captured device→host bytes; frames injected as events | MOCKED |
+| OTA_SIMULATOR | size check only (no signature verification) | MOCKED |
+| DATABASE_TEST_MODE | `kdbx_tool` create/dump/rewrite for interop tests | host-only tool |
+
 ### Regenerating assets
 
 ```bash

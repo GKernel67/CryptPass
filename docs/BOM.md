@@ -61,9 +61,9 @@ Machine-readable version: [`hardware/bom/cryptpass_revA_bom.csv`](../hardware/bo
 | Keypad mat | 1 | TPU 95A | incl. |
 | Battery holder / cradle | 1 | PETG | incl. |
 | Display window | 1 | 1.0 mm clear PMMA/PC, laser-cut 80 × 51 mm (production: 0.7 mm chemically-strengthened glass) | 50–150 |
-| Heat-set inserts M2.5 × 4 (OD 3.5 mm) | 6 | brass | 30–60 |
+| Heat-set inserts M2.5 × 4 (OD 3.5 mm) | 4 | brass (case corners) | 20–40 |
 | Heat-set inserts M2 × 3 (OD 3.2 mm) | 4 | brass (PCB mounts) | 20–40 |
-| Screws M2.5 × 10, pan head, Torx T8 (tamper-resistant-ish) | 6 | stainless | 30–60 |
+| Screws M2.5 × 10, pan head, Torx T8 (tamper-resistant-ish) | 4 | stainless | 20–40 |
 | Screws M2 × 4 | 4 | stainless | 10–20 |
 | PET/Kapton insulating sheet 0.2 mm, 55 × 85 mm | 1 | battery isolation | 20–40 |
 | Foam pad 0.5 mm, 50 × 80 mm (PU, adhesive one side) | 1 | battery back cushion | 20–40 |

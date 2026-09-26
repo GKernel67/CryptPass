@@ -3,7 +3,7 @@
 // buzzer holes, rubber-feet and label recesses. Print back-face down.
 include <common.scad>
 
-batt_pocket = [batt_w + 2 * batt_clear, batt_l + 2 * batt_clear];
+batt_pocket = rib_pocket;   // sized for the battery_holder, not the bare pouch
 
 module case_bottom() {
     difference() {

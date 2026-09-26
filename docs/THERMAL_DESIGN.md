@@ -17,11 +17,11 @@
 
 ## 2. Enclosure heat-rejection capacity
 
-Enclosure outer dimensions 108 × 150 × 25.6 mm:
+Enclosure outer dimensions 108 × 150 × 25.0 mm:
 
 ```
-A_total = 2(0.108×0.150) + 2(0.108×0.0256) + 2(0.150×0.0256)
-        = 0.0324 + 0.0055 + 0.0077 = 0.0456 m²
+A_total = 2(0.108×0.150) + 2(0.108×0.025) + 2(0.150×0.025)
+        = 0.0324 + 0.0054 + 0.0075 = 0.0453 m²
 A_eff   ≈ 70 % of A_total (device lying on a desk: back face poorly cooled) = 0.032 m²
 h       ≈ 10 W/m²·K  (natural convection 4–6 + radiation 5–6, ε ≈ 0.9 for PETG/ABS)
 Wall conduction: 2.2 mm PETG, k ≈ 0.2 W/m·K → R'' = 0.011 m²K/W  (vs 0.1 for the surface) → +11 %

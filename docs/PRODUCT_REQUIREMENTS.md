@@ -157,7 +157,7 @@ therefore means one of:
 
 | ID | Requirement |
 |---|---|
-| M-01 | Target envelope 100–130 × 170–210 × 20–35 mm (targets, not constraints). Result: **108 × 150 × 25.6 mm** (see ENCLOSURE.md). |
+| M-01 | Target envelope 100–130 × 170–210 × 20–35 mm (targets, not constraints). Result: **108 × 150 × 25.0 mm body (26.2 mm over keycaps)** (see ENCLOSURE.md). |
 | M-02 | Serviceable: battery replaceable with a screwdriver; no glue on battery. |
 | M-03 | Prototype enclosure 3D-printable in PETG (shell) + TPU (keypad). |
 | M-04 | Drop: survive 1 m onto hardwood (prototype goal); 1.2 m for production. |

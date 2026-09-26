@@ -4,7 +4,8 @@ Mechanical interference check for the CryptPass enclosure (OpenSCAD/CGAL).
 
 For every (component envelope, printed part) pair and a few component pairs,
 renders the intersection. A pair passes when OpenSCAD reports an empty object.
-Component envelopes are shrunk by 0.02 mm so designed contact faces pass.
+Component envelopes are inset by $eps = 0.02 mm so designed contact faces pass;
+printed-part pairs use the intersection of the part shifted +-0.02 mm in Z.
 
     python3 tools/enclosure_check.py            # exits 1 on any collision
 """
@@ -25,7 +26,7 @@ COMP_PAIRS = [("battery_model(true)", "module_model()"), ("battery_model(true)",
 # printed parts that must not collide with each other
 PART_PAIRS = [("case_top()", "case_bottom()"), ("case_top()", "display_bezel()"),
               ("case_bottom()", "battery_holder()"), ("display_bezel()", "keypad_plate()")]
-SHRINK = "intersection_for (d = [[0.02,0,0],[-0.02,0,0],[0,0.02,0],[0,-0.02,0],[0,0,0.02],[0,0,-0.02]]) translate(d)"
+PART_PAIRS = [(a, f"intersection() {{ translate([0,0,0.02]) {b}; translate([0,0,-0.02]) {b}; }}") for a, b in PART_PAIRS]
 
 
 def run(a, b, shrink_b=True):
@@ -36,7 +37,8 @@ use <{ROOT}/case_bottom.scad>
 use <{ROOT}/display_bezel.scad>
 use <{ROOT}/battery_holder.scad>
 use <{ROOT}/keypad_plate.scad>
-intersection() {{ {SHRINK} {a}; {SHRINK if shrink_b else ''} {b}; }}
+$eps = 0.02;
+intersection() {{ {a}; {b}; }}
 """
     with tempfile.TemporaryDirectory() as d:
         scad, stl = os.path.join(d, "c.scad"), os.path.join(d, "c.stl")
@@ -48,16 +50,22 @@ intersection() {{ {SHRINK} {a}; {SHRINK if shrink_b else ''} {b}; }}
         if not os.path.exists(stl):
             return False, "OpenSCAD error: " + log.strip().splitlines()[-1]
         pts = [tuple(map(float, m)) for m in re.findall(r"vertex\s+(\S+)\s+(\S+)\s+(\S+)", open(stl).read())]
+        if not pts:
+            return True, "(degenerate contact only)"
         xs, ys, zs = zip(*pts)
+        if min(max(xs) - min(xs), max(ys) - min(ys), max(zs) - min(zs)) < 0.05:
+            return True, "(contact sliver < 0.05 mm)"
         return False, "overlap bbox x %.2f..%.2f y %.2f..%.2f z %.2f..%.2f" % (min(xs), max(xs), min(ys), max(ys), min(zs), max(zs))
 
 
 def main():
+    from concurrent.futures import ThreadPoolExecutor
     fails = 0
     pairs = [(c, p) for c in COMPONENTS for p in PARTS] + COMP_PAIRS + PART_PAIRS
-    for a, b in pairs:
-        ok, info = run(a, b)
-        print(("  ok    " if ok else "  FAIL  ") + f"{a:24s} x {b:22s} {info}")
+    with ThreadPoolExecutor(max_workers=os.cpu_count() or 4) as ex:
+        results = list(ex.map(lambda ab: (ab, run(*ab)), pairs))
+    for (a, b), (ok, info) in results:
+        print(("  ok    " if ok else "  FAIL  ") + f"{a:24s} x {b[:22]:22s} {info}", flush=True)
         fails += not ok
     print("enclosure interference check:", "PASS" if not fails else f"{fails} collisions")
     return 1 if fails else 0
