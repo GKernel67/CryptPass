@@ -1,0 +1,54 @@
+# ---------------------------------------------------------------------------
+# CryptPass development defaults (ESP-IDF v5.5.5, ESP32-S3-WROOM-1-N16R8)
+# NO eFuses are burned by this configuration. Not for real credentials.
+# ---------------------------------------------------------------------------
+CONFIG_IDF_TARGET="esp32s3"
+
+# Flash / partitions
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_PARTITION_TABLE_OFFSET=0x10000
+
+# Octal PSRAM (8 MB): only used through heap_caps_malloc(MALLOC_CAP_SPIRAM)
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_USE_CAPS_ALLOC=y
+
+# CPU / power management (DFS + automatic light sleep while idle)
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_PM_ENABLE=y
+CONFIG_FREERTOS_USE_TICKLESS_IDLE=y
+CONFIG_FREERTOS_HZ=1000
+
+# Console on UART0 test pads; the USB-Serial-JTAG CDC is reserved for the
+# transfer protocol (docs/SECURITY.md §7).
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+
+# Crypto (mbedTLS 3.6 bundled): enable what KDBX 4 needs
+CONFIG_MBEDTLS_HARDWARE_AES=y
+CONFIG_MBEDTLS_HARDWARE_SHA=y
+CONFIG_MBEDTLS_GCM_C=y
+CONFIG_MBEDTLS_CHACHA20_C=y
+CONFIG_MBEDTLS_HKDF_C=y
+CONFIG_MBEDTLS_SHA512_C=y
+
+# No radios, no core dumps (a core dump would write RAM — secrets — to flash)
+CONFIG_BT_ENABLED=n
+CONFIG_ESP_COREDUMP_ENABLE_TO_NONE=y
+
+# Robustness
+CONFIG_ESP_BROWNOUT_DET=y
+CONFIG_ESP_BROWNOUT_DET_LVL_SEL_7=y
+CONFIG_COMPILER_STACK_CHECK_MODE_STRONG=y
+CONFIG_ESP_TASK_WDT_EN=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=20
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+
+# Main task only starts the application tasks
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=6144

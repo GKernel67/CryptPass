@@ -1,0 +1,35 @@
+menu "CryptPass"
+
+config CP_PRODUCTION
+    bool "Production build"
+    default n
+    help
+        Enables production-only behaviour (no debug logs of any kind).
+
+config CP_DEVICE_KEY_PROVISION
+    bool "Provision device-binding HMAC eFuse key on first boot (IRREVERSIBLE)"
+    default n
+    help
+        Generates a random 256-bit key on chip and burns it into a free eFuse
+        key block with purpose HMAC_UP (read-protected). This binds the vault
+        to this chip and enables quick-unlock PIN. Burning eFuses cannot be
+        undone. Leave disabled on development boards unless you mean it.
+
+config CP_KDF_TARGET_MS
+    int "KDF calibration target for new vaults (ms)"
+    default 1500
+    range 300 5000
+
+config CP_LCD_SPI_MHZ
+    int "Display SPI clock (MHz)"
+    default 80
+    range 10 80
+
+config CP_BOARD_DEVKIT
+    bool "P0 bench prototype (ESP32-S3-DevKitC-1 + breakouts)"
+    default y
+    help
+        Same pin map; skips the BQ25895 (bench uses a TP4056 module) and
+        tolerates missing peripherals.
+
+endmenu

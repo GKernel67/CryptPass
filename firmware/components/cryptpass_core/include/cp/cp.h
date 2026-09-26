@@ -36,6 +36,7 @@ typedef enum {
     CP_ERR_KDF_TOO_LARGE = -16,  /* KDF memory exceeds device capability */
     CP_ERR_ABORTED = -17,
     CP_ERR_WEAK = -18,           /* password rejected by policy */
+    CP_ERR_KDBX3 = -19,          /* KDBX 3.x file: must be converted to KDBX 4 */
 } cp_err_t;
 
 const char *cp_err_str(int err);

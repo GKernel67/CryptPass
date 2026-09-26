@@ -373,7 +373,7 @@ static void db_render(void)
     uint32_t ne, ng;
     size_t ab;
     cp_db_stats(&s->db, &ne, &ng, &ab);
-    char l1[96], l2[96], l3[96];
+    char l1[96], l2[96], l3[192];
     snprintf(l1, sizeof(l1), "%lu entries, %lu groups, %lu KB in RAM", (unsigned long)ne, (unsigned long)ng,
              (unsigned long)(ab / 1024));
     if (s->kdf.type == CP_KDF_AES)

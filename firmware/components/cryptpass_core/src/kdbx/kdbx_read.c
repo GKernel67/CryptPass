@@ -71,8 +71,12 @@ int cp_kdbx_read_header(cp_reader_t *r, cp_kdbx_header_t *h)
         goto fail;
     }
     h->version = cp_rd32(b + 8);
+    if ((h->version >> 16) == 3) {
+        rc = CP_ERR_KDBX3; /* KDBX 3.1 (e.g. keepassxc-cli with AES-KDF): convert to KDBX 4 */
+        goto fail;
+    }
     if ((h->version >> 16) != 4) {
-        rc = CP_ERR_UNSUPPORTED; /* KDBX 3.x or newer major: not supported */
+        rc = CP_ERR_UNSUPPORTED;
         goto fail;
     }
     bool have_cipher = false, have_seed = false, have_iv = false, have_kdf = false;

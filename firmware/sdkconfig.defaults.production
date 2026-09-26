@@ -1,0 +1,39 @@
+# ---------------------------------------------------------------------------
+# CryptPass PRODUCTION hardening overlay. Applying this to a device burns
+# eFuses IRREVERSIBLY on first boot. Read docs/FACTORY_PROGRAMMING.md first.
+# ---------------------------------------------------------------------------
+
+# Secure Boot V2 (RSA-3072). Binaries are signed OUTSIDE the build machine
+# (offline HSM, espsecure.py sign_data) — the private key never lives here.
+CONFIG_SECURE_BOOT=y
+CONFIG_SECURE_BOOT_V2_ENABLED=y
+CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES=n
+CONFIG_SECURE_BOOT_VERIFICATION_KEY="secure_boot_verification_key.pem"
+
+# Flash encryption: XTS-AES-256, release mode (key generated on chip)
+CONFIG_SECURE_FLASH_ENC_ENABLED=y
+CONFIG_SECURE_FLASH_ENCRYPTION_AES256=y
+CONFIG_SECURE_FLASH_ENCRYPTION_MODE_RELEASE=y
+
+# ROM download mode: secure (no memory readout; encrypted writes only)
+CONFIG_SECURE_ENABLE_SECURE_ROM_DL_MODE=y
+
+# Anti-rollback (secure_version in eFuse)
+CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK=y
+CONFIG_BOOTLOADER_APP_SECURE_VERSION=1
+CONFIG_BOOTLOADER_APP_SEC_VER_SIZE_EFUSE_FIELD=16
+
+# NVS encryption with HMAC-derived keys (eFuse KEY3)
+CONFIG_NVS_ENCRYPTION=y
+CONFIG_NVS_SEC_KEY_PROTECT_USING_HMAC=y
+CONFIG_NVS_SEC_HMAC_EFUSE_KEY_ID=3
+
+# No console, silent panic (panic output could contain secrets in registers)
+CONFIG_ESP_CONSOLE_NONE=y
+CONFIG_LOG_DEFAULT_LEVEL_WARN=y
+CONFIG_BOOTLOADER_LOG_LEVEL_WARN=y
+CONFIG_ESP_SYSTEM_PANIC_SILENT_REBOOT=y
+
+# CryptPass: provision the device-binding HMAC key (eFuse KEY4) on first boot
+CONFIG_CP_PRODUCTION=y
+CONFIG_CP_DEVICE_KEY_PROVISION=y

@@ -10,7 +10,7 @@ set(ARGON2_SRCS
 if(ESP_PLATFORM)
   idf_component_register(SRCS ${ARGON2_SRCS} INCLUDE_DIRS include PRIV_INCLUDE_DIRS src)
   target_compile_definitions(${COMPONENT_LIB} PRIVATE ARGON2_NO_THREADS)
-  target_compile_options(${COMPONENT_LIB} PRIVATE -O2 -Wno-unused-function)
+  target_compile_options(${COMPONENT_LIB} PRIVATE -O2 -Wno-unused-function -Wno-type-limits)
 else()
   add_library(argon2 STATIC ${ARGON2_SRCS})
   target_include_directories(argon2 PUBLIC ${CMAKE_CURRENT_LIST_DIR}/include PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src)

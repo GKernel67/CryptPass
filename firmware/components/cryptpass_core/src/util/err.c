@@ -25,6 +25,7 @@ const char *cp_err_str(int err)
     case CP_ERR_KDF_TOO_LARGE: return "KDF memory too large for device";
     case CP_ERR_ABORTED: return "Aborted";
     case CP_ERR_WEAK: return "Password too weak";
+    case CP_ERR_KDBX3: return "KDBX 3.x file: save it as KDBX 4 in KeePassXC first";
     default: return "Error";
     }
 }

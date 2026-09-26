@@ -131,7 +131,7 @@ buffers, frame buffer; status LED off; display lock screen.
 | phy_init | 0x19000 | 4 KB | unused while radios are off |
 | ota_0 / ota_1 | 0x20000 / 0x320000 | 3 MB each | A/B firmware |
 | vault | 0x620000 | 4 MB | two 2 MB slots, `encrypted` flag |
-| spare | 0xA20000 | ~5.9 MB | reserved |
+| staging | 0xA20000 | 5.875 MB | import staging area (`encrypted`); erased after each import |
 
 ### 6.2 Vault slot format
 
