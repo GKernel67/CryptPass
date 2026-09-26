@@ -199,7 +199,8 @@ int cp_session_export(cp_session_t *s, cp_writer_t *out)
 
 int cp_session_import_prepare(cp_session_t *s, cp_reader_t *src, const char *pw, size_t len)
 {
-    if (s->state != CP_SES_UNLOCKED) return CP_ERR_STATE;
+    /* Allowed on an unlocked vault, or on first run (no vault yet: restore). */
+    if (s->state != CP_SES_UNLOCKED && s->state != CP_SES_NO_VAULT) return CP_ERR_STATE;
     cp_session_import_cancel(s);
     cp_kdbx_header_t h;
     uint8_t comp[32], T[32];
@@ -229,11 +230,17 @@ int cp_session_import_prepare(cp_session_t *s, cp_reader_t *src, const char *pw,
 
 int cp_session_import_commit(cp_session_t *s)
 {
-    if (!s->import_ready || s->state != CP_SES_UNLOCKED) return CP_ERR_STATE;
+    if (!s->import_ready || (s->state != CP_SES_UNLOCKED && s->state != CP_SES_NO_VAULT)) return CP_ERR_STATE;
     /* Save first; switch the in-RAM model only after a successful commit. */
     int rc = cp_vs_save(&s->vs, &s->import_db, &s->import_kdf, s->import_T, &s->wopts, cp_session_binding());
     if (rc) return rc;
-    cp_db_wipe(&s->db);
+    if (s->db.open) cp_db_wipe(&s->db);
+    if (!s->T) s->T = (uint8_t *)cp_secure_alloc(32);
+    if (!s->T) {
+        cp_session_import_cancel(s);
+        s->state = CP_SES_LOCKED; /* vault was saved; user can unlock normally */
+        return CP_ERR_NOMEM;
+    }
     s->db = s->import_db;
     memset(&s->import_db, 0, sizeof(s->import_db));
     memcpy(s->T, s->import_T, 32);
@@ -241,6 +248,7 @@ int cp_session_import_commit(cp_session_t *s)
     cp_secure_free(s->import_T);
     s->import_T = NULL;
     s->import_ready = false;
+    s->state = CP_SES_UNLOCKED;
     cp_qu_disarm();
     return CP_OK;
 }

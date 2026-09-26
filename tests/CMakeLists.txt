@@ -39,7 +39,7 @@ add_subdirectory(${CP_ROOT}/firmware/components/miniz ${CMAKE_BINARY_DIR}/miniz)
 add_subdirectory(${CP_ROOT}/firmware/components/cryptpass_core ${CMAKE_BINARY_DIR}/cryptpass_core)
 
 # ---- simulator platform (host implementation of cp/platform.h) ----
-add_library(cp_sim STATIC ${CP_ROOT}/tools/simulator/sim_platform.c)
+add_library(cp_sim STATIC ${CP_ROOT}/tools/simulator/sim_platform.c ${CP_ROOT}/tools/simulator/sim_script.c)
 target_include_directories(cp_sim PUBLIC ${CP_ROOT}/tools/simulator)
 target_link_libraries(cp_sim PUBLIC cryptpass_core miniz)
 

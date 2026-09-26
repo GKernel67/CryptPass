@@ -93,6 +93,36 @@ int cp_strength_bits(const char *pw, size_t len)
             }
         }
     }
+    /* Word-like runs (pronounceable letter runs of 3..12 chars) are costed as
+     * one word from a large dictionary (~2^13) instead of per character, so
+     * passphrases are not over-estimated. Random letter strings rarely look
+     * pronounceable (few vowels, long consonant clusters) and keep per-char cost. */
+    for (size_t i = 0; i < len;) {
+        if (covered[i] || !isalpha((unsigned char)pw[i])) {
+            i++;
+            continue;
+        }
+        size_t j = i;
+        while (j < len && !covered[j] && isalpha((unsigned char)pw[j])) j++;
+        size_t rl = j - i;
+        if (rl >= 3 && rl <= 12) {
+            int vowels = 0, run = 0, max_run = 0;
+            bool upper_inside = false;
+            for (size_t k = i; k < j; k++) {
+                char c = (char)tolower((unsigned char)pw[k]);
+                bool v = strchr("aeiouy", c) != NULL;
+                vowels += v;
+                run = v ? 0 : run + 1;
+                if (run > max_run) max_run = run;
+                if (k > i && isupper((unsigned char)pw[k])) upper_inside = true;
+            }
+            if (vowels * 4 >= (int)rl && max_run <= 3 && !upper_inside) {
+                bits_x100 += 1300 + (isupper((unsigned char)pw[i]) ? 100 : 0);
+                for (size_t k = i; k < j; k++) covered[k] = 1;
+            }
+        }
+        i = j;
+    }
     for (size_t i = 0; i < len; i++) {
         if (covered[i]) continue;
         if (i > 0) {

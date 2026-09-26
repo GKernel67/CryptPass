@@ -1,0 +1,95 @@
+# UI tour: first run -> create vault -> add entries -> search -> view -> lock
+shot 01_boot.png
+wait 800
+expect setup
+shot 02_welcome.png
+key OK
+type orbit lemon crane velvet tundra
+key MENU
+shot 03_master_password.png
+key OK
+type orbit lemon crane velvet tundra
+key OK
+expect main
+shot 04_main.png
+# new entry via All entries -> MENU -> New entry
+key DOWN
+key OK
+expect list
+key MENU
+key OK
+expect edit
+type Google
+key DOWN
+type alice@example.com
+key DOWN
+key MENU
+key OK
+expect generator
+shot 05_generator.png
+key DOWN 6
+key OK
+expect edit
+key DOWN
+type https://accounts.google.com
+key DOWN
+type personal
+shot 06_edit.png
+key DOWN 3
+key OK
+expect entry
+shot 07_entry.png
+key s
+shot 08_entry_revealed.png
+key DOWN
+key OK
+expect field
+shot 09_password_large.png
+key ESC
+key ESC
+key ESC
+expect main
+type goo
+expect list
+shot 10_search.png
+key OK
+expect entry
+key ESC 3
+expect main
+key HOME
+key DOWN 3
+key OK
+expect list
+shot 11_groups.png
+key ESC
+key HOME
+key DOWN 5
+key OK
+expect settings
+shot 12_settings.png
+key ESC
+key DOWN
+key OK
+expect database
+shot 13_database.png
+key ESC
+key DOWN 2
+key OK
+expect info
+shot 14_device_info.png
+key ESC
+key DOWN
+key OK
+expect battery
+shot 15_battery.png
+key ESC
+key LOCK
+expect lock
+shot 16_locked.png
+type wrong password
+key OK
+expect lock
+shot 17_wrong_password.png
+type orbit lemon crane velvet tundra
+key OK
+expect main
