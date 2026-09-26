@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake keepassxc
+          pip install pykeepass
+      - name: Host tests (ASan/UBSan) + interop + static audit
+        run: tools/run_all_tests.sh
+
+  firmware:
+    runs-on: ubuntu-24.04
+    container: espressif/idf:v5.5.5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build development + production firmware
+        shell: bash
+        run: |
+          . $IDF_PATH/export.sh
+          tools/build_firmware.sh all
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: |
+            firmware/build/cryptpass.bin
+            firmware/build/bootloader/bootloader.bin
+            firmware/build/partition_table/partition-table.bin
+            firmware/build-prod/cryptpass.bin
+
+  enclosure:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y openscad
+      - name: Interference check
+        run: python3 tools/enclosure_check.py

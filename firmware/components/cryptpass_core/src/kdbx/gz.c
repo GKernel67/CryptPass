@@ -41,8 +41,13 @@ cp_gunzip_t *cp_gunzip_new(cp_sink_fn sink, void *ctx)
     return g;
 }
 
+/* Upper bound on decompressed XML (4,000 entries x 64 KiB fields could not
+ * be stored anyway); stops decompression bombs from keeping the device busy. */
+#define GZ_MAX_OUTPUT (64u * 1024u * 1024u)
+
 static int gz_emit(cp_gunzip_t *g, const uint8_t *p, size_t n)
 {
+    if (g->isize + n > GZ_MAX_OUTPUT) return CP_ERR_LIMIT;
     g->crc = (uint32_t)mz_crc32(g->crc, p, n);
     g->isize += (uint32_t)n;
     return g->sink(g->ctx, p, n);

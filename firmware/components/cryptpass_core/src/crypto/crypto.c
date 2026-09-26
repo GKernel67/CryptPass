@@ -5,6 +5,7 @@
 
 #include <string.h>
 
+#include "cp/platform.h"
 #include "cp/secmem.h"
 #include "mbedtls/hkdf.h"
 #include "mbedtls/platform_util.h"
@@ -288,6 +289,7 @@ int cp_aes256_ecb_rounds(const uint8_t key[32], uint8_t block32[32], uint64_t ro
     for (uint64_t i = 0; !rc && i < rounds; i++) {
         rc = mbedtls_aes_crypt_ecb(&aes, MBEDTLS_AES_ENCRYPT, block32, block32);
         if (!rc) rc = mbedtls_aes_crypt_ecb(&aes, MBEDTLS_AES_ENCRYPT, block32 + 16, block32 + 16);
+        if ((i & 0xFFFF) == 0xFFFF) cp_plat_yield(); /* KeePass files may use millions of rounds */
     }
     mbedtls_aes_free(&aes);
     return MB(rc);

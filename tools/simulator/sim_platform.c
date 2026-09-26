@@ -506,6 +506,10 @@ void cp_plat_security_info(cp_secinfo_t *o)
     strcpy(o->chip, "Host simulator");
 }
 
+void cp_plat_yield(void)
+{
+}
+
 /* ------------------------------------------------------------------ jobs */
 
 static sim_job_hook_t s_job_hook;

@@ -117,5 +117,12 @@ void app_main(void)
     input_task_start();
     power_task_start();
     xTaskCreatePinnedToCore(ui_task, "ui", 16 * 1024, NULL, 5, NULL, 0);
+    /* One-line security state for the factory station (contains no secrets). */
+    cp_secinfo_t si;
+    security_fill_info(&si);
+    ESP_LOGW(TAG, "security: sb=%d fe=%s jtag=%s dl=%s devkey=%d nvsenc=%d secver=%u", si.secure_boot,
+             si.flash_encryption ? (si.flash_enc_release ? "release" : "dev") : "off",
+             si.jtag_disabled ? "off" : "ON", si.download_mode_secure ? "secure" : "OPEN", si.device_key_provisioned,
+             si.nvs_encrypted, si.secure_version);
     ESP_LOGI(TAG, "CryptPass %s started", CP_FW_VERSION_STR);
 }

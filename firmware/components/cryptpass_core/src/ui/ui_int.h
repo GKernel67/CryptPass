@@ -160,6 +160,7 @@ void list_open(cp_query_kind_t kind, int group, const char *initial_search);
 /* generator in pick mode fills the edit screen's password */
 void gen_open(bool pick);
 bool gen_take(char *out, size_t cap); /* returns picked password */
+void gen_discard(void);               /* wipe any picked-but-unused password */
 void edit_open(int entry_idx /* -1 = new */, int group);
 void field_open(int field /* see entry screen */);
 void usb_open(void);

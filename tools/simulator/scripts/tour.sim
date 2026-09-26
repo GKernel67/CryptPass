@@ -11,6 +11,7 @@ key OK
 type orbit lemon crane velvet tundra
 key OK
 expect main
+wait 3000
 shot 04_main.png
 # new entry via All entries -> MENU -> New entry
 key DOWN
@@ -38,6 +39,7 @@ shot 06_edit.png
 key DOWN 3
 key OK
 expect entry
+wait 3000
 shot 07_entry.png
 key s
 shot 08_entry_revealed.png
@@ -85,6 +87,7 @@ shot 15_battery.png
 key ESC
 key LOCK
 expect lock
+wait 3000
 shot 16_locked.png
 type wrong password
 key OK
@@ -93,3 +96,58 @@ shot 17_wrong_password.png
 type orbit lemon crane velvet tundra
 key OK
 expect main
+# settings: set an anti-phishing phrase, then show main menu with it
+key HOME
+key DOWN 5
+key OK
+key DOWN 5
+key OK
+type blue falcon
+key OK
+wait 3000
+key ESC
+expect main
+shot 18_main_phrase.png
+# add a second entry with notes for the list screenshot
+key HOME
+key DOWN
+key OK
+key MENU
+key OK
+type HDFC NetBanking
+key DOWN
+type alice1990
+key DOWN
+type Str0ng-but-Typed!
+key DOWN
+type https://netbanking.hdfcbank.com
+key DOWN
+type bank
+key DOWN
+key OK
+type Customer ID 12345678
+key ENTER
+type Branch: Pune
+key OK
+key DOWN 2
+key OK
+wait 3000
+key f
+wait 3000
+key ESC
+shot 19_all_entries.png
+key ESC
+key HOME
+key DOWN 2
+key OK
+shot 20_favorites.png
+key ESC
+key HOME
+key DOWN 7
+key OK
+expect usb
+shot 21_usb_mode.png
+key ESC
+key LOCK
+key POWER_HOLD
+shot 22_power_menu.png

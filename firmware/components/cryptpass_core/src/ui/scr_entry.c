@@ -448,6 +448,7 @@ static void edit_enter(void)
 static void edit_leave(void)
 {
     for (int i = 0; i <= F_NOTES; i++) tf_free(&e_tf[i]);
+    gen_discard();
 }
 
 static void edit_resume(void)

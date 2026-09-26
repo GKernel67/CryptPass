@@ -1,7 +1,7 @@
 /*
  * Cryptographically secure RNG: mbedTLS CTR-DRBG (AES-256) seeded and
  * periodically reseeded from the platform hardware entropy source.
- * Never use rand() for anything in this project.
+ * Never use rand() for anything in this project. (security_grep: allow)
  * SPDX-License-Identifier: Apache-2.0
  */
 #pragma once

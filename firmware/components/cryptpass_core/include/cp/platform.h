@@ -100,6 +100,9 @@ void cp_plat_security_info(cp_secinfo_t *out);
 /* Burn the HMAC device key (irreversible). Only offered in production mode. */
 int cp_plat_provision_device_key(void);
 
+/* Give other tasks a chance to run during long computations (worker only). */
+void cp_plat_yield(void);
+
 /* ---- Worker jobs ---- */
 typedef int (*cp_job_fn)(void *arg);
 /* Run fn(arg) on the worker. Completion is reported with an EV_JOB_DONE event

@@ -17,6 +17,11 @@ static void t_xfer(void)
     for (int i = 0; i < 100; i++) pl[i] = (uint8_t)i;
     int n = cp_xfer_encode(CP_X_IMPORT_CHUNK, 7, pl, 100, buf, sizeof(buf));
     CHECK_EQ(n, 110);
+    /* known answer shared with tools/cryptpass_cli.py --selftest */
+    uint8_t kat[16];
+    CHECK_EQ(cp_xfer_encode(0x21, 7, (const uint8_t *)"abc", 3, kat, sizeof(kat)), 13);
+    static const uint8_t KAT[13] = {0x43, 0x50, 0x21, 0x07, 0x03, 0x00, 0x61, 0x62, 0x63, 0xee, 0x3f, 0x66, 0x64};
+    CHECK(!memcmp(kat, KAT, 13));
     cp_xfer_parser_t *p = malloc(sizeof(*p));
     cp_xfer_parser_init(p);
     int got = 0;

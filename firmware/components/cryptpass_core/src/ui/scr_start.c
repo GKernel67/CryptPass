@@ -308,7 +308,10 @@ static void lock_job_done(uint32_t id, int rc)
     if (rc == CP_OK) {
         bool rec = G.ses.recovered;
         ui_reset_to(&SCR_MAIN);
+        int64_t now = cp_plat_unix_time();
         if (rec) ui_toast("Opened previous version (newest copy damaged)", C_WARN);
+        else if (!G.set.last_backup || (now > 0 && now - (int64_t)G.set.last_backup > 30LL * 86400))
+            ui_toast("No backup in 30+ days: export one (USB mode)", C_WARN);
         return;
     }
     if (rc == CP_ERR_AUTH) {

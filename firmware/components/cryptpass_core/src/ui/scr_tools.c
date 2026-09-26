@@ -54,6 +54,12 @@ bool gen_take(char *out, size_t cap)
     return true;
 }
 
+void gen_discard(void)
+{
+    if (g_pw) cp_memzero(g_pw, CP_PWGEN_MAX + 1);
+    g_picked = false;
+}
+
 static void gen_enter(void)
 {
     gen_regen();

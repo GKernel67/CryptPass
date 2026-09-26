@@ -138,6 +138,11 @@ void cp_plat_reboot(void)
     esp_restart();
 }
 
+void cp_plat_yield(void)
+{
+    vTaskDelay(1);
+}
+
 /* ---- security ---- */
 void cp_plat_security_info(cp_secinfo_t *o)
 {
