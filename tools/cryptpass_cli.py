@@ -6,7 +6,8 @@ The device must be unlocked and in "USB transfer mode"; every request is
 confirmed on the device screen.
 
     pip install pyserial
-    python3 tools/cryptpass_cli.py [-p PORT] hello
+    python3 tools/cryptpass_cli.py [-p PORT] hello      (PORT: /dev/ttyACM0, /dev/ttyUSB0 for the
+                                                         Raspberry Pi build, or socket://host:port)
     python3 tools/cryptpass_cli.py [-p PORT] export backup.kdbx
     python3 tools/cryptpass_cli.py [-p PORT] import backup.kdbx
     python3 tools/cryptpass_cli.py [-p PORT] firmware build/cryptpass.bin --version 0.9.1
@@ -73,7 +74,9 @@ class Link:
     def __init__(self, port):
         import serial  # pyserial
 
-        self.s = serial.Serial(port, 115200, timeout=0.2)
+        # A device path (/dev/ttyACM0, /dev/ttyUSB0, COM3) or a pyserial URL such as
+        # socket://127.0.0.1:4555 (Raspberry Pi build under QEMU, or a serial server).
+        self.s = serial.serial_for_url(port, 115200, timeout=0.2)
         self.p = Parser()
         self.seq = 0
         self.pending = []

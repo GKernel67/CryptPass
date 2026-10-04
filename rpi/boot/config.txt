@@ -1,0 +1,22 @@
+# CryptPass bare-metal (32-bit) - Raspberry Pi 2B / 3B / 3B+ / Zero 2 W / CM3
+# Copied to the FAT boot partition by tools/rpi_sdcard.py (docs/RASPBERRY_PI.md).
+
+# Boot our 32-bit kernel (no Linux, no device tree needed).
+arm_64bit=0
+kernel=kernel7.img
+disable_splash=1
+
+# Serial console on GPIO14/15 (header pins 8/10) through the PL011 UART.
+# disable-bt keeps the PL011 away from Bluetooth on the Pi 3 / Zero 2 W and
+# enable_uart fixes the VPU clock (stable I2C timing).
+enable_uart=1
+dtoverlay=disable-bt
+
+# Display: the GPU scales the 480x320 frame buffer to the attached monitor.
+gpu_mem=64
+disable_overscan=1
+hdmi_force_hotplug=1
+# 3.5" 480x320 HDMI panels (e.g. "3.5inch HDMI LCD"): uncomment
+#hdmi_group=2
+#hdmi_mode=87
+#hdmi_cvt=480 320 60 6 0 0 0

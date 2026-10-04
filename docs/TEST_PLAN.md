@@ -125,3 +125,15 @@ test_ui        8 groups,    399 checks, 0 failures
 interop (pykeepass 4.x)            PASS
 interop (KeePassXC 2.7.6)          PASS
 ```
+
+## 7. Raspberry Pi bare-metal edition
+
+| Test | Where | What it proves |
+|---|---|---|
+| `test_rpi_input` (host, ASan/UBSan) | `tests/unit/test_rpi_input.c` | serial-terminal decoding (arrows, F-keys, lone ESC timing, control keys, UTF-8) and the TCA8418 keypad path (init registers, chorded/sticky SHIFT, OK, key repeat) against a simulated controller |
+| `rpi_sdcard.py --selftest` | `tools/rpi_sdcard.py` | the generated FAT32 boot partition reads back with pyfatfs (independent implementation) |
+| `rpi_e2e.py` (QEMU `raspi2b`) | `tools/rpi_e2e.py` | real kernel7 image: first boot + data-partition format, frame buffer pixel-identical to the simulator, vault create/lock/wrong password/unlock, KV persistence, two power cycles, export → pykeepass, KeePass Argon2d 64 MiB import, boot partition untouched |
+| Hardware bring-up (REQUIRES HARDWARE) | [RASPBERRY_PI §7](RASPBERRY_PI.md) | SD timing on real cards, HDMI/DSI output, PL011 baud on real clocks, TCA8418 keypad, MAX1704x gauge, Argon2 timing with caches |
+
+Latest run: `test_rpi_input` 57 checks, 0 failures; `rpi_sdcard.py --selftest` OK; `rpi_e2e.py` **27/27**
+(arm-none-eabi-gcc 13.2.1, QEMU 8.2.2).

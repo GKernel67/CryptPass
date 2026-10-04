@@ -52,15 +52,24 @@ const char *cp_err_str(int err);
         if (_cp_rc < 0) return _cp_rc; \
     } while (0)
 
-/* Hard limits (ARCHITECTURE.md §7). */
+/* Hard limits (ARCHITECTURE.md §7). Platforms with more RAM may raise the
+ * memory limits at build time (the Raspberry Pi build does, see rpi/). */
 #define CP_MAX_ENTRIES 4000u
 #define CP_MAX_GROUPS 500u
 #define CP_MAX_FIELD_LEN (64u * 1024u)
 #define CP_MAX_CUSTOM_FIELDS 32u
+#ifndef CP_MAX_ARENA_BYTES
 #define CP_MAX_ARENA_BYTES (1536u * 1024u)
+#endif
 #define CP_MAX_GROUP_DEPTH 8u
 #define CP_MAX_MASTER_PW 128u
+#ifndef CP_MAX_KDF_MEMORY
 #define CP_MAX_KDF_MEMORY (6u * 1024u * 1024u)
+#endif
+/* Argon2 memory for newly created vaults / password changes. */
+#ifndef CP_KDF_DEFAULT_MEMORY
+#define CP_KDF_DEFAULT_MEMORY (4u * 1024u * 1024u)
+#endif
 
 /* Little-endian helpers. */
 static inline uint16_t cp_rd16(const uint8_t *p) { return (uint16_t)(p[0] | (p[1] << 8)); }

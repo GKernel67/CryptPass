@@ -106,8 +106,21 @@ openscad -o enclosure/stl/case_top.stl enclosure/openscad/case_top.scad   # see 
 python3 tools/enclosure_check.py               # interference check
 ```
 
-## 6. Continuous integration
+## 6. Raspberry Pi bare-metal edition
+
+```bash
+sudo apt install gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm
+cmake -S rpi -B build/rpi && cmake --build build/rpi -j     # build/rpi/kernel7.img
+python3 tools/rpi_sdcard.py --download-firmware -o cryptpass-rpi.img
+python3 tools/rpi_e2e.py                                     # QEMU raspi2b end-to-end test
+```
+
+Tested with arm-none-eabi-gcc 13.2.1 (newlib, `thumb/v7ve+simd/hard` multilib)
+and QEMU 8.2.2. Details: [RASPBERRY_PI](RASPBERRY_PI.md).
+
+## 7. Continuous integration
 
 `.github/workflows/ci.yml` runs: host tests (ASan/UBSan), pykeepass interop,
 ESP-IDF v5.5.5 development + production builds (via the official
-`espressif/idf:v5.5.5` container), and the OpenSCAD interference check.
+`espressif/idf:v5.5.5` container), the Raspberry Pi kernel build + QEMU
+end-to-end test, and the OpenSCAD interference check.

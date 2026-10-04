@@ -83,7 +83,7 @@ int cp_kdf_default_params(cp_kdf_params_t *p, cp_kdf_type_t type)
     if (type == CP_KDF_AES) {
         p->aes_rounds = 200000;
     } else {
-        p->memory = 4u * 1024u * 1024u; /* 4 MiB: fits PSRAM with margin (ARCHITECTURE §7) */
+        p->memory = CP_KDF_DEFAULT_MEMORY; /* ESP32-S3: 4 MiB, fits PSRAM with margin (ARCHITECTURE §7) */
         p->iterations = 4;
         p->parallelism = 1;
         p->version = 0x13;

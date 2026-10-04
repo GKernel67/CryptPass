@@ -36,6 +36,33 @@ jobs:
             firmware/build/partition_table/partition-table.bin
             firmware/build-prod/cryptpass.bin
 
+  raspberry-pi:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm
+          pip install pykeepass pyserial pillow pyfatfs
+      - name: Build kernel7.img
+        run: cmake -S rpi -B build/rpi && cmake --build build/rpi -j
+      - name: SD image writer self-test
+        run: python3 tools/rpi_sdcard.py --selftest
+      - name: End-to-end test in QEMU (raspi2b)
+        run: python3 tools/rpi_e2e.py --sim none
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raspberry-pi
+          path: |
+            build/rpi/kernel7.img
+            build/rpi/kernel7.elf
+            build/rpi/e2e/
+
   enclosure:
     runs-on: ubuntu-24.04
     steps:

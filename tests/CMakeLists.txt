@@ -53,6 +53,8 @@ foreach(src ${CP_TESTS})
   target_link_libraries(${name} PRIVATE cp_sim cryptpass_core)
   add_test(NAME ${name} COMMAND ${name} WORKING_DIRECTORY ${CMAKE_BINARY_DIR})
 endforeach()
+# The Raspberry Pi input layer is portable C: tested on the host against a simulated TCA8418.
+target_include_directories(test_rpi_input PRIVATE ${CP_ROOT}/rpi/include)
 
 # ---- simulator executable + interop helper ----
 if(EXISTS ${CP_ROOT}/tools/simulator/sim_main.c)

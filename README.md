@@ -30,6 +30,7 @@ database (opens in KeePassXC after export) and runs directly on an
 | Schematic capture, PCB layout, Gerbers | **NOT IMPLEMENTED** — netlist-level design in `hardware/schematic/NETLIST.md` |
 | Enclosure | **IMPLEMENTED** — parametric OpenSCAD, STL, drawings, automated interference check; **REQUIRES HARDWARE** fit test |
 | Certification | **None obtained** (see MANUFACTURING §6) |
+| **Raspberry Pi bare-metal edition** (Pi 2B/3B/3B+/Zero 2 W, no Linux) | **IMPLEMENTED** — boots in QEMU `raspi2b`; end-to-end test 27/27 (vault create/unlock, power cycles, KDBX export opened by pykeepass, KeePass-file import); **REQUIRES HARDWARE** validation on a physical Pi — [RASPBERRY_PI](docs/RASPBERRY_PI.md) |
 
 ## Repository
 
@@ -37,6 +38,7 @@ database (opens in KeePassXC after export) and runs directly on an
 docs/        requirements, threat model, architecture, security, hardware, power, thermal,
              database, UI, build/flash/factory, recovery, BOM, cost, manufacturing, tests, audit
 firmware/    ESP-IDF project (main/ = ESP32-S3 platform, components/cryptpass_core = portable core)
+rpi/         bare-metal Raspberry Pi platform (boot, MMU, UART, mailbox frame buffer, SD, I2C keypad)
 tests/       host unit/integration tests + KDBX interop tests
 tools/       simulator, USB CLI, font generator, enclosure check/export, build/test scripts
 hardware/    BOM CSV, netlist, PCB brief (layout not started)
@@ -55,6 +57,11 @@ build/host/cryptpass_sim --shots /tmp/shots --script tools/simulator/scripts/tou
 cd firmware && idf.py set-target esp32s3 && idf.py build
 idf.py -p /dev/ttyACM0 flash
 
+# Raspberry Pi bare-metal edition (arm-none-eabi-gcc), SD image, QEMU end-to-end test
+cmake -S rpi -B build/rpi && cmake --build build/rpi -j
+python3 tools/rpi_sdcard.py --download-firmware -o cryptpass-rpi.img
+python3 tools/rpi_e2e.py
+
 # Backup / restore over USB (device unlocked, USB transfer mode, confirm on device)
 python3 tools/cryptpass_cli.py export backup.kdbx
 ```
@@ -68,6 +75,7 @@ python3 tools/cryptpass_cli.py export backup.kdbx
 | Software | [ARCHITECTURE](docs/ARCHITECTURE.md), [DATABASE](docs/DATABASE.md), [UI_DESIGN](docs/UI_DESIGN.md) |
 | Hardware | [HARDWARE](docs/HARDWARE.md), [GPIO_MAP](docs/GPIO_MAP.md), [POWER_DESIGN](docs/POWER_DESIGN.md), [THERMAL_DESIGN](docs/THERMAL_DESIGN.md), [BOM](docs/BOM.md) |
 | Mechanical | [ENCLOSURE](docs/ENCLOSURE.md) |
+| Raspberry Pi edition | [RASPBERRY_PI](docs/RASPBERRY_PI.md) |
 | Build & production | [BUILD_GUIDE](docs/BUILD_GUIDE.md), [FLASHING](docs/FLASHING.md), [FACTORY_PROGRAMMING](docs/FACTORY_PROGRAMMING.md), [MANUFACTURING](docs/MANUFACTURING.md), [COST_ESTIMATE](docs/COST_ESTIMATE.md), [TEST_PLAN](docs/TEST_PLAN.md) |
 
 ## Security in one paragraph
